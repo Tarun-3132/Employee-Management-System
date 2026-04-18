@@ -1,0 +1,62 @@
+/* Custom Styling for Employee System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(135deg, #0052d4, #4364f7, #6fb1fc) !important;
+}
+
+/* General Layout helpers */
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+/* Hover Lift Effect */
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+/* Table styling */
+.table th, .table td {
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* Badges */
+.bg-soft-primary {
+    background-color: rgba(67, 100, 247, 0.1);
+}
+
+/* Inputs */
+.form-control:focus {
+    box-shadow: none;
+    border-color: #4364f7;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+}
+
+input:focus + .input-group-text, 
+.input-group:focus-within .input-group-text {
+    border-color: #4364f7;
+    color: #4364f7;
+}
