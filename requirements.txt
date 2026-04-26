@@ -1,3 +1,5 @@
 Flask
 Werkzeug
 Flask-SQLAlchemy
+flask-login
+flask-bcrypt

@@ -9,9 +9,18 @@
         <p class="text-muted">Manage your organization's staff securely and efficiently.</p>
     </div>
     <div class="col-md-6 text-md-end">
-        <a href="{{ url_for('add_employee') }}" class="btn btn-primary shadow-sm hover-lift">
-            <i class="fa-solid fa-user-plus"></i> Add New Employee
-        </a>
+        {% if current_user.is_authenticated %}
+        <div class="d-flex justify-content-md-end gap-2">
+            <a href="{{ url_for('export_csv') }}" class="btn btn-outline-success shadow-sm hover-lift">
+                <i class="fa-solid fa-file-csv me-1"></i> Export CSV
+            </a>
+            <a href="{{ url_for('add_employee') }}" class="btn btn-primary shadow-sm hover-lift">
+                <i class="fa-solid fa-user-plus me-1"></i> Add New Employee
+            </a>
+        </div>
+        {% else %}
+        <p class="text-muted small italic"><i class="fa-solid fa-circle-info me-1"></i> Log in as Admin to manage employees.</p>
+        {% endif %}
     </div>
 </div>
 
@@ -26,7 +35,9 @@
                         <th scope="col" class="py-3 border-bottom-0">Email</th>
                         <th scope="col" class="py-3 border-bottom-0">Role</th>
                         <th scope="col" class="py-3 border-bottom-0">Salary</th>
+                        {% if current_user.is_authenticated %}
                         <th scope="col" class="py-3 text-center border-bottom-0">Actions</th>
+                        {% endif %}
                     </tr>
                 </thead>
                 <tbody>
@@ -48,6 +59,7 @@
                         </td>
                         <td><span class="badge bg-soft-primary text-primary px-2 py-1 rounded-pill">{{ employee.role }}</span></td>
                         <td class="text-secondary">${{ "{:,.2f}".format(employee.salary) }}</td>
+                        {% if current_user.is_authenticated %}
                         <td class="text-center">
                             <a href="{{ url_for('edit_employee', id=employee.id) }}" class="btn btn-sm btn-outline-secondary me-1" title="Edit">
                                 <i class="fa-solid fa-pen-to-square"></i>
@@ -56,6 +68,7 @@
                                 <i class="fa-solid fa-trash-can"></i>
                             </a>
                         </td>
+                        {% endif %}
                     </tr>
                     {% else %}
                     <tr>
@@ -63,8 +76,10 @@
                             <div class="text-muted">
                                 <i class="fa-solid fa-folder-open mb-3" style="font-size: 3rem; color: #dee2e6;"></i>
                                 <h5>No employees found</h5>
-                                <p>Get started by adding your first employee to the system.</p>
+                                <p>The directory is currently empty.</p>
+                                {% if current_user.is_authenticated %}
                                 <a href="{{ url_for('add_employee') }}" class="btn btn-outline-primary mt-2">Add Employee</a>
+                                {% endif %}
                             </div>
                         </td>
                     </tr>
